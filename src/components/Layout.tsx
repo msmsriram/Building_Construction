@@ -5,7 +5,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight, Download, Menu, X } from 'lucide-react';
 import { COMPANY } from '../data/brochureData';
-import { CadCursor } from './CadCursor';
 import { Magnetic } from './MagneticButton';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -18,6 +17,15 @@ const NAV_ITEMS = [
   { to: '/projects', label: 'Projects' },
   { to: '/contact', label: 'Contact' },
 ];
+
+const pageTitles: Record<string, string> = {
+  '/': 'Civil Engineering & Construction in Pimpri, Pune',
+  '/services': 'Construction & Project Management Services in Pune',
+  '/industrial': 'Industrial Construction, Foundations & Pipelines',
+  '/projects': 'Construction Project Gallery',
+  '/about': 'About Our Civil Engineering Team',
+  '/contact': 'Contact Our Pimpri, Pune Office',
+};
 
 export function Layout() {
   const { pathname } = useLocation();
@@ -46,6 +54,7 @@ export function Layout() {
 
   // Scroll to top & close mobile menu on route change
   useEffect(() => {
+    document.title = (pageTitles[pathname] ?? pageTitles['/']) + ' | Disha EnCon';
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     setMobileOpen(false);
     ScrollTrigger.refresh();
@@ -55,7 +64,6 @@ export function Layout() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip">
-      <CadCursor />
 
       {/* Floating Glassmorphic Navigation Dock */}
       <header className="fixed top-3 right-0 left-0 z-50 mx-auto max-w-7xl px-4 sm:px-6">
@@ -74,7 +82,7 @@ export function Layout() {
             />
             <div className="leading-none">
               <span className="font-display text-lg font-bold tracking-tight">
-                Disha <span className="text-amber-500">EnCon</span>
+                <span className="text-[#ef7c01]">Disha EnCon</span>
               </span>
               <span
                 className={`block font-mono-tech text-[9px] tracking-widest uppercase ${
@@ -199,7 +207,7 @@ export function Layout() {
                 />
                 <div>
                   <p className="font-display text-xl font-bold text-white">
-                    Disha <span className="text-amber-400">EnCon</span>
+                    <span className="text-[#ef7c01]">Disha EnCon</span>
                   </p>
                   <p className="font-mono-tech text-[10px] tracking-widest text-amber-400/80 uppercase">
                     Engineering Excellence in Construction & Project Management
@@ -239,7 +247,7 @@ export function Layout() {
                 </li>
                 <li>
                   <Link to="/projects" className="hover:text-amber-300">
-                    24+ Site Portfolio
+                    Project gallery
                   </Link>
                 </li>
               </ul>

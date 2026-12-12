@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import { Check, Copy, Download, Mail, MapPin, MessageSquare, Phone, Send } from 'lucide-react';
 import { COMPANY } from '../data/brochureData';
-import { PuneBeacon3D } from '../components/three/PuneBeacon3D';
+import { useLocation } from 'react-router-dom';
 
 const SECTORS = [
   'Industrial Building & Sheds',
@@ -15,10 +15,20 @@ const SECTORS = [
 
 export function ContactPage() {
   const [copied, setCopied] = useState<string | null>(null);
-  const [sector, setSector] = useState(SECTORS[0]);
+  const { state } = useLocation();
+  const project = state?.project;
+  const initialSector = project?.category === 'Foundations & Piling' ? SECTORS[1]
+    : project?.category === 'Residential & Villas' ? SECTORS[4]
+    : project?.category === 'Roads & Waterproofing' ? SECTORS[5]
+    : state?.category === 'management' ? SECTORS[3]
+    : state?.category === 'residential' ? SECTORS[4]
+    : state?.category === 'infrastructure' ? SECTORS[5] : SECTORS[0];
+  const [sector, setSector] = useState(initialSector);
   const [clientName, setClientName] = useState('');
   const [location, setLocation] = useState('Pune / PCMC');
-  const [notes, setNotes] = useState('');
+  const [notes, setNotes] = useState<string>(project
+    ? `I would like to discuss work similar to your gallery photo #${project.id} (${project.title}).`
+    : state?.service ? 'I would like to discuss ' + state.service + '.' : '');
 
   const handleCopy = async (text: string) => {
     try {
@@ -30,7 +40,7 @@ export function ContactPage() {
     }
   };
 
-  const composedSubject = encodeURIComponent(`Project Inquiry: ${sector} — ${clientName || 'Client'}`);
+  const composedSubject = encodeURIComponent(`Project Inquiry: ${sector} â€” ${clientName || 'Client'}`);
   const composedBody = encodeURIComponent(
     `Hello Disha EnCon Team,\n\nName / Organization: ${clientName || 'N/A'}\nSector: ${sector}\nSite Location: ${location}\nProject Brief:\n${notes || 'Please share consultation availability.'}\n`,
   );
@@ -41,11 +51,11 @@ export function ContactPage() {
     <div className="min-h-screen bg-[#0c1115] pt-28 pb-24 text-white">
       <div className="mx-auto max-w-7xl px-6">
         <div className="grid gap-10 lg:grid-cols-12">
-          {/* Left Column: Direct Details, 3D Beacon & QR */}
+          {/* Left Column: Office directions, direct details and QR */}
           <div className="space-y-6 lg:col-span-5">
             <div>
               <p className="font-mono-tech text-xs tracking-widest text-amber-400 uppercase">
-                Contact Information · Pimpri, Pune
+                Contact Information Â· Pimpri, Pune
               </p>
               <h1 className="mt-2 font-display text-4xl font-bold tracking-tight sm:text-5xl">
                 Let&apos;s Engineer Your{' '}
@@ -53,7 +63,19 @@ export function ContactPage() {
               </h1>
             </div>
 
-            <PuneBeacon3D />
+            <div className="rounded-3xl border border-amber-400/25 bg-gradient-to-br from-amber-500/10 to-slate-900 p-6">
+              <p className="font-mono-tech text-xs tracking-widest text-amber-400 uppercase">Area landmark</p>
+              <h2 className="mt-2 font-display text-2xl font-bold">YCM Hospital</h2>
+              <p className="mt-1 text-sm text-slate-300">Sant Tukaram Nagar, Pimpri</p>
+              <a
+                href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(COMPANY.address)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-amber-400 px-4 py-3 text-sm font-bold text-slate-950"
+              >
+                <MapPin size={17} /> Get directions to our office
+              </a>
+            </div>
 
             <div className="rounded-3xl border border-white/10 bg-[#12191f] p-6 space-y-5">
               <div>
@@ -154,7 +176,7 @@ export function ContactPage() {
               </h2>
               <p className="mt-2 text-sm text-slate-400">
                 Select your project division below to generate a structured engineering brief via
-                Email or WhatsApp—zero waiting, direct to Disha EnCon&apos;s team.
+                Email or WhatsAppâ€”zero waiting, direct to Disha EnCon&apos;s team.
               </p>
 
               <div className="mt-8 space-y-6">

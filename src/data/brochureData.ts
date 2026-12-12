@@ -33,8 +33,7 @@ export interface ProjectItem {
   id: number;
   title: string;
   category: 'Residential & Villas' | 'Industrial & Steel' | 'Foundations & Piling' | 'Roads & Waterproofing';
-  location: string;
-  scope: string;
+  caption: string;
   image: string;
 }
 
@@ -67,7 +66,7 @@ export const CORE_VALUES = [
     id: 'quality',
     title: 'Quality Commitment',
     detail: 'Zero-compromise material testing, structural QA/QC, and precision tolerances at every stage.',
-    metric: 'ISO-Grade QA',
+    metric: 'Quality checks',
   },
   {
     id: 'safety',
@@ -79,7 +78,7 @@ export const CORE_VALUES = [
     id: 'integrity',
     title: 'Integrity & Transparency',
     detail: 'Open-book BOQs, clear milestone reporting, and honest engineering counsel from day one.',
-    metric: '100% Clear BOQ',
+    metric: 'Cost transparency',
   },
   {
     id: 'timely',
@@ -389,28 +388,28 @@ export const WHY_CHOOSE_PILLARS = [
 ];
 
 export const PROJECTS: ProjectItem[] = [
-  { id: 1, title: 'Multi-Storey Residential Apartment', category: 'Residential & Villas', location: 'Pune Region', scope: 'RCC Structure & Exterior Finishing', image: '/media/project1.webp' },
-  { id: 2, title: 'Urban Apartment Complex', category: 'Residential & Villas', location: 'PCMC, Pune', scope: 'Complete Civil & Elevation Execution', image: '/media/project2.webp' },
-  { id: 3, title: 'Boutique Residential Elevation', category: 'Residential & Villas', location: 'Pune', scope: 'Multi-Floor Building Construction', image: '/media/project3.webp' },
-  { id: 4, title: 'Mid-Rise Commercial-Residential Block', category: 'Residential & Villas', location: 'Pune Metro', scope: 'Turnkey Structural Execution', image: '/media/project4.webp' },
-  { id: 5, title: 'Courtyard Estate & Hospitality Wing', category: 'Residential & Villas', location: 'Outskirts, Pune', scope: 'Low-Rise Architecture & Paving', image: '/media/project5.webp' },
-  { id: 6, title: 'Resort Pool Terrace & Deck', category: 'Residential & Villas', location: 'Lonavala Belt', scope: 'Waterproofed Pool Basin & Hardscape', image: '/media/project6.webp' },
-  { id: 7, title: 'Terrace Chemical Waterproofing', category: 'Roads & Waterproofing', location: 'Pune Industrial & Resi', scope: 'Multi-Coat Membrane & Screed', image: '/media/project7.webp' },
-  { id: 8, title: 'Deep Pile Foundation Drilling', category: 'Foundations & Piling', location: 'Industrial Site', scope: 'Rotary Rig Boring & Reinforcement', image: '/media/project8.webp' },
-  { id: 9, title: 'High-Bay Industrial Steel Shed', category: 'Industrial & Steel', location: 'MIDC Zone', scope: 'PEB Steel Frame & Heavy Flooring', image: '/media/project9.webp' },
-  { id: 10, title: 'Clubhouse Pool & Timber Pavilion', category: 'Residential & Villas', location: 'Pune Region', scope: 'Leisure Civil Works & Fitout', image: '/media/project10.webp' },
-  { id: 11, title: 'Boom-Pump Concrete Slab Pour', category: 'Foundations & Piling', location: 'Commercial Site', scope: 'High-Volume RCC Podium Casting', image: '/media/project11.webp' },
-  { id: 12, title: 'Contemporary Detached Bungalow', category: 'Residential & Villas', location: 'Pune', scope: 'Pitched Roof Villa & Civil Turnkey', image: '/media/project12.webp' },
-  { id: 13, title: 'Hillside Garden Cottage', category: 'Residential & Villas', location: 'Sahyadri Foothills', scope: 'Farmhouse Construction & Grading', image: '/media/project13.webp' },
-  { id: 14, title: 'Contoured Resort & Retaining Grounds', category: 'Residential & Villas', location: 'Mulshi / Lonavala', scope: 'Terraced Civil & Landscape Works', image: '/media/project14.webp' },
-  { id: 15, title: 'Asphalt Road & Bridge Approach', category: 'Roads & Waterproofing', location: 'Infrastructure Corridor', scope: 'Bituminous Paving & Guardrail Civil', image: '/media/project15.webp' },
-  { id: 16, title: 'Estate Internal Road Paving', category: 'Roads & Waterproofing', location: 'Pune District', scope: 'Paver-Laid Blacktop & Compaction', image: '/media/project16.webp' },
-  { id: 17, title: 'Poolside Private Villa', category: 'Residential & Villas', location: 'Pune Outskirts', scope: 'Luxury Farmhouse & Pool Civil', image: '/media/project17.webp' },
-  { id: 18, title: 'Gated Bungalow Compound', category: 'Residential & Villas', location: 'Pimpri-Chinchwad', scope: 'Residence & Boundary Engineering', image: '/media/project18.webp' },
-  { id: 19, title: 'Stilt + 4 Residential Tower', category: 'Residential & Villas', location: 'Pune', scope: 'Turnkey Building Construction', image: '/media/project19.webp' },
-  { id: 20, title: 'Farmhouse Lawn & Gazebo', category: 'Residential & Villas', location: 'Pune Countryside', scope: 'Outdoor Pavilion & Pool Construction', image: '/media/project20.webp' },
-  { id: 21, title: 'Illuminated Luxury Farmhouse', category: 'Residential & Villas', location: 'Pune Region', scope: 'Full Civil, Elevation & Landscape', image: '/media/project21.webp' },
-  { id: 22, title: 'Structural Steel Factory Bay', category: 'Industrial & Steel', location: 'Chakan / Pimpri Belt', scope: 'Industrial Shed & Cladding Frame', image: '/media/project22.webp' },
-  { id: 23, title: 'Industrial Storage Tank Yard', category: 'Industrial & Steel', location: 'Process Plant', scope: 'Vessel Saddles, Stairs & Piping', image: '/media/project23.webp' },
-  { id: 24, title: 'Bulk Process Vessels & Pipe Rack', category: 'Industrial & Steel', location: 'Industrial Facility', scope: 'Pipeline Works & Heavy Foundations', image: '/media/project24.webp' },
+  { id: 1, title: 'Apartment exterior', category: 'Residential & Villas', caption: 'Recessed windows and a sheltered entrance face the street.', image: '/media/project1.webp' },
+  { id: 2, title: 'Residential balconies', category: 'Residential & Villas', caption: 'Open balconies line the corner of a multi-storey apartment building.', image: '/media/project2.webp' },
+  { id: 3, title: 'Building frontage', category: 'Residential & Villas', caption: 'Deep balcony openings alternate with screened windows.', image: '/media/project3.webp' },
+  { id: 4, title: 'Street-facing building', category: 'Residential & Villas', caption: 'A row of upper-floor windows overlooks the street.', image: '/media/project4.webp' },
+  { id: 5, title: 'Courtyard buildings', category: 'Residential & Villas', caption: 'A paved courtyard connects low-rise buildings.', image: '/media/project5.webp' },
+  { id: 6, title: 'Pool terrace', category: 'Residential & Villas', caption: 'A tiled deck borders the pool and outdoor seating area.', image: '/media/project6.webp' },
+  { id: 7, title: 'Roof waterproofing', category: 'Roads & Waterproofing', caption: 'A worker applies a surface coating around rooftop fixtures.', image: '/media/project7.webp' },
+  { id: 8, title: 'Foundation drilling', category: 'Foundations & Piling', caption: 'A crew works beside a drilling rig on an excavated site.', image: '/media/project8.webp' },
+  { id: 9, title: 'Industrial steel shed', category: 'Industrial & Steel', caption: 'Steel columns and roof trusses frame an open work area.', image: '/media/project9.webp' },
+  { id: 10, title: 'Pool and pavilion', category: 'Residential & Villas', caption: 'Tiled steps lead into the pool beside a covered pavilion.', image: '/media/project10.webp' },
+  { id: 11, title: 'Concrete placement', category: 'Foundations & Piling', caption: 'A concrete pump reaches the upper deck above temporary supports.', image: '/media/project11.webp' },
+  { id: 12, title: 'Detached bungalow', category: 'Residential & Villas', caption: 'A pitched roof extends over the entrance and paved forecourt.', image: '/media/project12.webp' },
+  { id: 13, title: 'Garden cottage', category: 'Residential & Villas', caption: 'A covered veranda looks out over tree-lined grounds.', image: '/media/project13.webp' },
+  { id: 14, title: 'Terraced grounds', category: 'Residential & Villas', caption: 'Landscaped terraces step down from a hillside building.', image: '/media/project14.webp' },
+  { id: 15, title: 'Road surfacing', category: 'Roads & Waterproofing', caption: 'Freshly laid pavement extends under a bridge.', image: '/media/project15.webp' },
+  { id: 16, title: 'Road paving', category: 'Roads & Waterproofing', caption: 'A paving machine lays a road surface along a tree-lined route.', image: '/media/project16.webp' },
+  { id: 17, title: 'Poolside residence', category: 'Residential & Villas', caption: 'A paved pool surround connects the house and garden.', image: '/media/project17.webp' },
+  { id: 18, title: 'Residential entrance', category: 'Residential & Villas', caption: 'A metal gate spans the driveway between boundary pillars.', image: '/media/project18.webp' },
+  { id: 19, title: 'Apartment block', category: 'Residential & Villas', caption: 'A raised residential block leaves open space at ground level.', image: '/media/project19.webp' },
+  { id: 20, title: 'Garden pavilion', category: 'Residential & Villas', caption: 'A covered seating area overlooks the pool and lawn.', image: '/media/project20.webp' },
+  { id: 21, title: 'House and grounds', category: 'Residential & Villas', caption: 'A paved path crosses the lawn between the house and pool.', image: '/media/project21.webp' },
+  { id: 22, title: 'Steel building frame', category: 'Industrial & Steel', caption: 'An exposed steel frame shows the roof structure and partial cladding.', image: '/media/project22.webp' },
+  { id: 23, title: 'Industrial tank installation', category: 'Industrial & Steel', caption: 'A raised access platform spans a group of horizontal tanks.', image: '/media/project23.webp' },
+  { id: 24, title: 'Tanks and pipework', category: 'Industrial & Steel', caption: 'Piping runs alongside a bank of vessels on concrete supports.', image: '/media/project24.webp' },
 ];

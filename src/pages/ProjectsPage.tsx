@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, Grid, Layers, X } from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '../data/brochureData';
 import { TiltSpotlightCard } from '../components/TiltSpotlightCard';
-import { ProjectsCylinder3D } from '../components/three/ProjectsCylinder3D';
+
+const ProjectsCylinder3D = lazy(() => import('../components/three/ProjectsCylinder3D').then(module => ({ default: module.ProjectsCylinder3D })));
 
 const CATEGORIES = [
   'All',
@@ -15,7 +17,11 @@ const CATEGORIES = [
 export function ProjectsPage() {
   const [activeCategory, setActiveCategory] = useState<(typeof CATEGORIES)[number]>('All');
   const [viewMode, setViewMode] = useState<'grid' | '3d'>('grid');
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [params, setParams] = useSearchParams();
+  const selectedProject = PROJECTS.find(project => project.id === Number(params.get('photo')));
+  function setSelectedProject(project: ProjectItem | null) {
+    setParams(project ? { photo: String(project.id) } : {}, { replace: true, preventScrollReset: true });
+  }
 
   const filtered =
     activeCategory === 'All'
@@ -46,10 +52,10 @@ export function ProjectsPage() {
         <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end">
           <div>
             <p className="font-mono-tech text-xs tracking-widest text-amber-400 uppercase">
-              Our Projects · 24 Executed Works
+              Disha EnCon · {PROJECTS.length} site photographs
             </p>
             <h1 className="mt-2 font-display text-4xl font-bold tracking-tight sm:text-5xl">
-              Field Exhibition &amp; <span className="text-amber-400">3D Spatial Gallery</span>
+              Project <span className="text-amber-400">gallery</span>
             </h1>
           </div>
 
@@ -65,7 +71,7 @@ export function ProjectsPage() {
               }`}
             >
               <Grid className="h-3.5 w-3.5" />
-              Interactive Grid
+              Grid
             </button>
             <button
               type="button"
@@ -77,7 +83,7 @@ export function ProjectsPage() {
               }`}
             >
               <Layers className="h-3.5 w-3.5" />
-              3D Cylinder Mode
+              3D gallery
             </button>
           </div>
         </div>
@@ -108,7 +114,9 @@ export function ProjectsPage() {
         {/* Gallery Body */}
         <div className="mt-10">
           {viewMode === '3d' ? (
-            <ProjectsCylinder3D projects={filtered} onSelect={setSelectedProject} />
+            <Suspense fallback={<p>Loading 3D gallery…</p>}>
+              <ProjectsCylinder3D projects={filtered} onSelect={setSelectedProject} />
+            </Suspense>
           ) : (
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {filtered.map((project) => (
@@ -135,7 +143,7 @@ export function ProjectsPage() {
                       {project.title}
                     </h2>
                     <p className="mt-1 text-xs text-slate-400">
-                      {project.scope} · {project.location}
+                      {project.caption}
                     </p>
                   </div>
                 </TiltSpotlightCard>
@@ -152,12 +160,14 @@ export function ProjectsPage() {
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className="relative w-full max-w-4xl overflow-hidden rounded-3xl border border-white/15 bg-[#12191e] shadow-2xl"
+            className="relative max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-white/15 bg-[#12191e] shadow-2xl"
+            data-lenis-prevent
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setSelectedProject(null)}
+              autoFocus
               aria-label="Close modal"
               className="absolute top-4 right-4 z-10 rounded-full bg-black/70 p-2 text-white hover:bg-amber-500 hover:text-slate-950"
             >
@@ -197,16 +207,20 @@ export function ProjectsPage() {
             <div className="flex flex-col justify-between gap-4 p-6 sm:flex-row sm:items-center">
               <div>
                 <p className="font-mono-tech text-xs text-amber-400 uppercase">
-                  {selectedProject.category} · {selectedProject.location}
+                  {selectedProject.category}
                 </p>
                 <h3 className="mt-1 font-display text-2xl font-bold text-white">
                   {selectedProject.title}
                 </h3>
-                <p className="mt-1 text-sm text-slate-400">{selectedProject.scope}</p>
+                <p className="mt-1 text-sm text-slate-400">{selectedProject.caption}</p>
               </div>
-              <span className="font-mono-tech text-xs text-slate-500">
-                USE ← / → KEYS TO NAVIGATE
-              </span>
+              <Link
+                to="/contact"
+                state={{ project: selectedProject }}
+                className="shrink-0 rounded-xl bg-amber-400 px-4 py-3 text-sm font-bold text-slate-950"
+              >
+                Discuss similar work →
+              </Link>
             </div>
           </div>
         </div>

@@ -1,9 +1,11 @@
-import { useState } from 'react';
+import { lazy, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Compass, Eye, Quote, Target } from 'lucide-react';
 import { COMPANY, CORE_VALUES } from '../data/brochureData';
-import { VisionPrism3D } from '../components/three/VisionPrism3D';
+import { ScenePreview } from '../components/ScenePreview';
 import { TiltSpotlightCard } from '../components/TiltSpotlightCard';
+
+const VisionPrism3D = lazy(() => import('../components/three/VisionPrism3D').then(module => ({ default: module.VisionPrism3D })));
 
 export function AboutPage() {
   const [activeValueIdx, setActiveValueIdx] = useState(0);
@@ -28,7 +30,9 @@ export function AboutPage() {
           </div>
 
           <div className="lg:col-span-5">
-            <VisionPrism3D activeValueIndex={activeValueIdx} />
+            <ScenePreview height="h-[340px] lg:h-[420px]" photo="/media/project12.webp">
+              <VisionPrism3D activeValueIndex={activeValueIdx} />
+            </ScenePreview>
             <p className="mt-3 text-center font-mono-tech text-[11px] text-slate-500">
               INTERACTIVE REFRACTIVE PRISM · CLICK ANY CORE VALUE BELOW TO ROTATE FACET
             </p>

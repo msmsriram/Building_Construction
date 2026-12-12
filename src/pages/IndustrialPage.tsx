@@ -1,8 +1,10 @@
-import { useState } from 'react';
+import { lazy, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Cpu, Factory } from 'lucide-react';
 import { INDUSTRIAL_SERVICES } from '../data/brochureData';
-import { IndustrialLab3D } from '../components/three/IndustrialLab3D';
+import { ScenePreview } from '../components/ScenePreview';
+
+const IndustrialLab3D = lazy(() => import('../components/three/IndustrialLab3D').then(module => ({ default: module.IndustrialLab3D })));
 
 export function IndustrialPage() {
   const [selectedId, setSelectedId] = useState(INDUSTRIAL_SERVICES[0].id);
@@ -66,7 +68,9 @@ export function IndustrialPage() {
 
           {/* Right 3D Stage + Technical Specs */}
           <div className="space-y-6 lg:sticky lg:top-24 lg:col-span-7">
-            <IndustrialLab3D item={activeItem} />
+            <ScenePreview height="h-[380px] lg:h-[460px]" photo="/media/project9.webp">
+              <IndustrialLab3D item={activeItem} />
+            </ScenePreview>
 
             <div className="rounded-3xl border border-white/10 bg-[#0d1217] p-7">
               <div className="flex flex-wrap items-center justify-between gap-4">

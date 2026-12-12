@@ -1,11 +1,14 @@
-import { useState } from 'react';
+import { lazy, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, Layers } from 'lucide-react';
+import { ArrowRight, Check, X } from 'lucide-react';
 import { CIVIL_SERVICES, EXPERTISE_HEXAGONS } from '../data/brochureData';
 import { ExpertiseHex3D } from '../components/three/ExpertiseHex3D';
-import { ServiceMorph3D } from '../components/three/ServiceMorph3D';
+import { ScenePreview } from '../components/ScenePreview';
+
+const ServiceMorph3D = lazy(() => import('../components/three/ServiceMorph3D').then(module => ({ default: module.ServiceMorph3D })));
 
 export function ServicesPage() {
+  const details = useRef<HTMLDialogElement>(null);
   const [activeHexId, setActiveHexId] = useState(EXPERTISE_HEXAGONS[0].id);
   const [activeServiceId, setActiveServiceId] = useState(CIVIL_SERVICES[0].id);
   const [categoryFilter, setCategoryFilter] = useState<'all' | 'management' | 'residential' | 'infrastructure'>('all');
@@ -29,12 +32,11 @@ export function ServicesPage() {
                 Our Expertise · 7 Core Disciplines
               </p>
               <h1 className="mt-2 font-display text-4xl font-bold tracking-tight sm:text-5xl">
-                Interactive 3D Honeycomb Matrix
+                How we manage construction
               </h1>
             </div>
             <p className="max-w-md text-sm text-slate-400">
-              Hover or click any 3D hexagon in the matrix to inspect how Disha EnCon governs planning,
-              costing, vendors, quality, and safety.
+              Select a discipline to see the work involved and what our team delivers.
             </p>
           </div>
 
@@ -96,7 +98,7 @@ export function ServicesPage() {
                 Civil, Residential & Management Services
               </p>
               <h2 className="mt-2 font-display text-3xl font-bold text-slate-950 sm:text-4xl">
-                Interactive Blueprint & Service Explorer
+                Construction services
               </h2>
             </div>
 
@@ -141,9 +143,12 @@ export function ServicesPage() {
                   <button
                     key={srv.id}
                     type="button"
-                    onClick={() => setActiveServiceId(srv.id)}
+                    aria-haspopup="dialog"
+                    onClick={() => {
+                      setActiveServiceId(srv.id);
+                      details.current?.showModal();
+                    }}
                     onMouseEnter={() => setActiveServiceId(srv.id)}
-                    data-cursor="INSPECT"
                     className={`w-full rounded-2xl border p-6 text-left transition-all ${
                       isSelected
                         ? 'border-amber-500 bg-white shadow-xl shadow-amber-900/10'
@@ -154,9 +159,9 @@ export function ServicesPage() {
                       <span className="font-mono-tech text-xs font-semibold text-amber-700">
                         {srv.code} · {srv.category.toUpperCase()}
                       </span>
-                      <Layers
-                        className={`h-4 w-4 ${isSelected ? 'text-amber-600' : 'text-slate-400'}`}
-                      />
+                      <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-700">
+                        View details <ArrowRight size={15} />
+                      </span>
                     </div>
                     <h3 className="mt-2 font-display text-xl font-bold text-slate-950">
                       {srv.title}
@@ -179,7 +184,9 @@ export function ServicesPage() {
 
             {/* Right Sticky 3D Morph + Site Photo */}
             <div className="space-y-6 lg:sticky lg:top-24 lg:col-span-6">
+              <ScenePreview height="h-[320px]" photo="/media/service3.webp">
               <ServiceMorph3D activeService={activeService} />
+            </ScenePreview>
 
               <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md">
                 <div className="relative h-56 overflow-hidden">
@@ -209,6 +216,35 @@ export function ServicesPage() {
           </div>
         </div>
       </section>
+      <dialog
+        ref={details}
+        data-lenis-prevent
+        aria-labelledby="service-title"
+        className="fixed inset-0 m-auto max-h-[88dvh] w-[92%] max-w-lg overflow-y-auto rounded-3xl bg-white text-slate-900 shadow-2xl"
+      >
+        <img src={activeService.image} alt="" className="h-44 w-full object-cover" />
+        <button
+          type="button"
+          aria-label="Close service details"
+          className="absolute top-4 right-4 rounded-full bg-white p-3 shadow"
+          onClick={() => details.current?.close()}
+        >
+          <X size={20} />
+        </button>
+        <div className="p-6">
+          <h2 id="service-title" className="font-display text-2xl font-bold">{activeService.title}</h2>
+          <p className="mt-3 text-sm leading-relaxed">{activeService.description}</p>
+          <ul className="my-5 space-y-2">
+            {activeService.highlights.map(item => (
+              <li key={item} className="flex gap-2 text-sm"><Check className="text-amber-600" size={18} />{item}</li>
+            ))}
+          </ul>
+          <Link to="/contact" state={{ service: activeService.title, category: activeService.category }}
+            className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-4 py-3 font-bold">
+            Discuss this service <ArrowRight size={16} />
+          </Link>
+        </div>
+      </dialog>
     </div>
   );
 }

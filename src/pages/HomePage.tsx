@@ -1,12 +1,14 @@
-import { useEffect, useRef } from 'react';
+import { lazy, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, ArrowUpRight, Building2, Compass, Factory, HardHat, Layers, ShieldCheck } from 'lucide-react';
 import { COMPANY, PROJECTS, WHY_CHOOSE_PILLARS } from '../data/brochureData';
-import { HeroDiorama3D } from '../components/three/HeroDiorama3D';
+import { ScenePreview } from '../components/ScenePreview';
 import { TiltSpotlightCard } from '../components/TiltSpotlightCard';
 import { Magnetic } from '../components/MagneticButton';
+
+const HeroDiorama3D = lazy(() => import('../components/three/HeroDiorama3D').then(module => ({ default: module.HeroDiorama3D })));
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -99,7 +101,7 @@ export function HomePage() {
                   data-cursor="EXPLORE"
                   className="inline-flex items-center gap-2.5 rounded-2xl bg-amber-500 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-amber-500/25 transition hover:bg-amber-400"
                 >
-                  Explore 24+ Projects
+                  Explore our projects
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
               </Magnetic>
@@ -115,7 +117,7 @@ export function HomePage() {
 
             <div className="hero-stagger mt-10 grid grid-cols-3 gap-4 border-t border-white/10 pt-6">
               <div>
-                <p className="font-display text-2xl font-bold text-amber-400">15+</p>
+                <p className="font-display text-2xl font-bold text-amber-400">15</p>
                 <p className="font-mono-tech text-[10px] tracking-wider text-slate-400 uppercase">
                   Core Services
                 </p>
@@ -127,16 +129,18 @@ export function HomePage() {
                 </p>
               </div>
               <div>
-                <p className="font-display text-2xl font-bold text-emerald-400">24+</p>
+                <p className="font-display text-2xl font-bold text-emerald-400">{PROJECTS.length}</p>
                 <p className="font-mono-tech text-[10px] tracking-wider text-slate-400 uppercase">
-                  Delivered Sites
+                  Site photos
                 </p>
               </div>
             </div>
           </div>
 
           <div className="hero-stagger lg:col-span-7">
-            <HeroDiorama3D />
+            <ScenePreview height="h-[440px] lg:h-[580px]" photo="/media/project11.webp">
+              <HeroDiorama3D />
+            </ScenePreview>
           </div>
         </div>
       </section>
@@ -239,14 +243,14 @@ export function HomePage() {
               Field Execution
             </p>
             <h2 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
-              Delivered Across Maharashtra
+              From the construction site
             </h2>
           </div>
           <Link
             to="/projects"
             className="rounded-xl border border-white/15 px-4 py-2 font-mono-tech text-xs text-amber-300 hover:border-amber-400"
           >
-            OPEN 3D GALLERY →
+            VIEW ALL PHOTOS →
           </Link>
         </div>
 
@@ -254,8 +258,7 @@ export function HomePage() {
           {[...PROJECTS.slice(0, 10), ...PROJECTS.slice(0, 10)].map((proj, idx) => (
             <Link
               key={`${proj.id}-${idx}`}
-              to="/projects"
-              data-cursor="VIEW SITE"
+              to={`/projects?photo=${proj.id}`}
               className="group relative h-56 w-80 shrink-0 overflow-hidden rounded-2xl border border-white/10"
             >
               <img
